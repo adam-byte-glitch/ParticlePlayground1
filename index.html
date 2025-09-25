@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particles</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function(){
+        const box = document.createElement('div');
+        box.id = 'global-debug';
+        box.style.position = 'fixed';
+        box.style.bottom = '8px';
+        box.style.left = '8px';
+        box.style.zIndex = '99999';
+        box.style.maxWidth = '60vw';
+        box.style.pointerEvents = 'none';
+        box.style.fontFamily = 'monospace';
+        box.style.fontSize = '12px';
+        box.style.color = '#fff';
+        box.style.background = 'rgba(0,0,0,0.6)';
+        box.style.padding = '6px 8px';
+        box.style.borderRadius = '4px';
+        document.body.appendChild(box);
+        function write(msg){ box.textContent = String(msg); }
+        write('');
+        window.addEventListener('error', (e) => {
+          write('Error: ' + (e.error && e.error.stack ? e.error.stack : e.message));
+        });
+        window.addEventListener('unhandledrejection', (e) => {
+          write('Promise rejection: ' + (e.reason && e.reason.stack ? e.reason.stack : e.reason));
+        });
+      })();
+    </script>
+  </body>
+  <style>
+    html, body, #root { height: 100%; margin: 0; }
+    body { background: #0b0b12; color: #fff; }
+  </style>
+  </html>
+
+
